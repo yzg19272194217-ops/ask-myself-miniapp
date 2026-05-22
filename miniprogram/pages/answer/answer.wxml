@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="card">
+    <view class="label">今天的问题</view>
+
+    <view class="category-tag">{{question.category}}</view>
+
+    <view class="question">{{ question.content }}</view>
+
+    <textarea
+      class="textarea"
+      placeholder="写下你此刻真实的想法..."
+      value="{{ answer }}"
+      bindinput="onInput"
+      maxlength="-1"
+    />
+
+    <button class="save-btn" bindtap="saveAnswer">保存回答</button>
+  </view>
+</view>

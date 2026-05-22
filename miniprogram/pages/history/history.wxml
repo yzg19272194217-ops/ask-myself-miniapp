@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="header">
+    <view class="title">历史记录</view>
+    <view class="clear-btn" bindtap="clearAll">清空</view>
+  </view>
+
+  <view wx:if="{{historyList.length === 0}}" class="empty">
+    还没有记录，去写下第一个回答吧。
+  </view>
+
+  <view wx:for="{{historyList}}" wx:key="id" class="record-card">
+    <view class="top-row">
+      <view class="time">{{item.createTime}}</view>
+      <view class="delete-btn" data-id="{{item.id}}" bindtap="deleteRecord">删除</view>
+    </view>
+
+    <view class="category-tag" wx:if="{{item.questionCategory}}">
+      {{item.questionCategory}}
+    </view>
+
+    <view class="question">Q：{{item.questionContent}}</view>
+    <view class="answer">A：{{item.answer}}</view>
+  </view>
+</view>

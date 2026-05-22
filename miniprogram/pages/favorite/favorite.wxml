@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="title">我的收藏</view>
+
+  <view wx:if="{{favoriteList.length === 0}}" class="empty">
+    还没有收藏的问题。
+  </view>
+
+  <view wx:for="{{favoriteList}}" wx:key="id" class="favorite-card">
+    <view class="category-tag">{{item.category}}</view>
+    <view class="question">{{item.content}}</view>
+
+    <view class="actions">
+      <view class="write-btn" data-id="{{item.id}}" bindtap="writeAnswer">写回答</view>
+      <view class="remove-btn" data-id="{{item.id}}" bindtap="removeFavorite">取消收藏</view>
+    </view>
+  </view>
+</view>

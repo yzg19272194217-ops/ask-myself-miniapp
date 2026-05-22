@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="header">
+    <view class="title">问题库</view>
+    <view class="subtitle">慢慢看，总有一个问题会击中你</view>
+  </view>
+
+  <scroll-view scroll-x class="category-scroll" show-scrollbar="{{false}}">
+    <view class="category-list">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="category-item {{currentCategory === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="changeCategory"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="count-text">
+    当前分类：{{currentCategory}} · 共 {{questionList.length}} 个问题
+  </view>
+
+  <view wx:for="{{questionList}}" wx:key="id" class="question-card">
+    <view class="card-top">
+      <view class="category-tag">{{item.category}}</view>
+      <view class="question-id">#{{item.id}}</view>
+    </view>
+
+    <view class="question-content">
+      {{item.content}}
+    </view>
+
+    <view class="actions">
+      <view
+        class="action-btn write-btn"
+        data-id="{{item.id}}"
+        bindtap="writeAnswer"
+      >
+        写回答
+      </view>
+
+      <view
+        class="action-btn favorite-btn"
+        data-id="{{item.id}}"
+        bindtap="toggleFavorite"
+      >
+        {{favoriteIds.includes(item.id) ? '★ 已收藏' : '☆ 收藏'}}
+      </view>
+    </view>
+  </view>
+</view>

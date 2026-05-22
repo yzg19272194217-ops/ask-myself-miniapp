@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="card">
+    <view class="title">问问自己</view>
+    <view class="subtitle">每天一个问题，慢慢认识自己</view>
+
+    <scroll-view scroll-x class="category-scroll">
+      <view class="category-list">
+        <view
+          wx:for="{{categories}}"
+          wx:key="*this"
+          class="category-item {{currentCategory === item ? 'active' : ''}}"
+          data-category="{{item}}"
+          bindtap="changeCategory"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="question">
+      {{ currentQuestion.content }}
+    </view>
+
+    <button class="btn primary" bindtap="changeQuestion">换一个问题</button>
+    <button class="btn" bindtap="writeAnswer">写下回答</button>
+
+    <view class="favorite" bindtap="toggleFavorite">
+      {{isFavorite ? '★ 已收藏' : '☆ 收藏这个问题'}}
+    </view>
+  </view>
+</view>
